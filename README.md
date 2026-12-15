@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-This project focuses on analyzing online retail sales data using MySQL, Excel, and Power BI. The objective is to identify sales trends, product performance, customer purchasing behavior, and market insights to support business decisions.
+This project analyzes online retail sales data using MySQL, Excel, and Power BI. The objective is to identify sales trends, top-performing products, customer purchasing behavior, and market performance to generate meaningful business insights.
 
 ## Tools & Technologies
 
 - **MySQL:** Data cleaning, SQL queries, and business analysis.
 - **Microsoft Excel:** Data exploration.
-- **Power BI:** Interactive dashboards and data visualization.
+- **Power BI:** Interactive dashboard and data visualization.
 
 ## Repository Structure
 
@@ -25,33 +25,50 @@ Online-Retail-Sales-Analysis/
 └── sales_analysis_queries.sql
 ```
 
-## Project Activities
+## Project Analysis
 
-### 1. Data Quality Checks
-- Identify missing and NULL values.
-- Check invalid or non-positive prices.
-- Examine data quality issues.
+### 1. Data Quality Analysis
+- Identified missing and NULL values.
+- Checked invalid and non-positive prices.
+- Examined data quality issues.
 
 ### 2. Sales Analysis
-- Calculate total sales and revenue.
-- Analyze monthly sales trends.
-- Identify top-performing products.
-- Analyze country-wise sales performance.
+- Calculated total revenue and sales performance.
+- Analyzed monthly revenue trends.
+- Evaluated country-wise sales performance.
+- Identified top-performing sales periods.
 
 ### 3. Product Analysis
-- Analyze product sales and quantities.
-- Identify best-selling products.
-- Compare product performance.
+- Analyzed product-wise revenue and quantity sold.
+- Identified best-selling products.
+- Performed ABC product classification.
+- Analyzed repeat customer purchases by product.
 
 ### 4. Customer Analysis
-- Analyze customer purchasing behavior.
-- Identify repeat customers.
-- Evaluate customer contribution to sales.
+- Analyzed customer purchasing behavior.
+- Identified repeat customers.
+- Evaluated customer contribution to revenue.
+- Examined customer order frequency.
 
 ### 5. Market Analysis
-- Analyze domestic and international markets.
-- Compare market performance.
-- Examine order growth trends.
+- Compared domestic and international markets.
+- Analyzed country-wise revenue and orders.
+- Examined market performance and sales trends.
+
+## Key Project Results
+
+| Metric | Result |
+|---|---:|
+| Total Customers | 4,334 |
+| Total Orders | 18,402 |
+| Total Revenue | 8,737,227.64 |
+
+## Key Business Insights
+
+- **Top Product by Quantity:** PAPER CRAFT, LITTLE BIRDIE — 80,995 units.
+- **Top Product by Revenue:** REGENCY CAKESTAND 3 TIER — 174,156.54.
+- **Highest Revenue Month:** November 2011 — 1,452,115.98.
+- **Leading Market:** United Kingdom, based on country-wise revenue.
 
 ## Power BI Dashboard
 
@@ -61,16 +78,23 @@ The interactive Power BI dashboard is available in:
 
 ## SQL Files
 
-The repository contains separate SQL scripts for data quality, sales, product, customer, and market analysis.
+The repository contains separate SQL scripts for:
+
+1. Data quality checks
+2. Sales analysis
+3. Product analysis
+4. Customer analysis
+5. Market analysis
+6. Additional sales analysis queries
 
 ## Key Learning Outcomes
 
 - Practical SQL query writing.
 - Data cleaning and validation.
 - Exploratory data analysis.
-- Business and customer analysis.
-- Power BI dashboard development.
-- Data-driven business insights.
+- Customer and product performance analysis.
+- Business intelligence and dashboard development.
+- Translating data into business insights.
 
 ## Author
 
