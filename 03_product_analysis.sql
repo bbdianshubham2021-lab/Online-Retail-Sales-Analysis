@@ -191,17 +191,32 @@ GROUP BY Country, StockCode
 ORDER BY Country, Total_Revenue DESC;
 
 
--- 10. Products with repeat purchases
+-- 10. Products with repeat purchases by customers
+WITH Customer_Product_Orders AS (
+    SELECT
+        StockCode,
+        CustomerID,
+        COUNT(DISTINCT InvoiceNo) AS Customer_Orders
+    FROM physical_product_sales
+    WHERE CustomerID IS NOT NULL
+      AND TRIM(CustomerID) <> ''
+      AND CustomerID <> '0'
+    GROUP BY StockCode, CustomerID
+    HAVING COUNT(DISTINCT InvoiceNo) >= 2
+),
+Product_Names AS (
+    SELECT
+        StockCode,
+        MAX(Description) AS Product_Name
+    FROM physical_product_sales
+    GROUP BY StockCode
+)
 SELECT
-    StockCode,
-    MAX(Description) AS Product_Name,
-    COUNT(DISTINCT CustomerID) AS Unique_Customers,
-    COUNT(DISTINCT InvoiceNo) AS Total_Orders,
-    ROUND(SUM(Quantity * UnitPrice), 2) AS Total_Revenue
-FROM physical_product_sales
-WHERE CustomerID IS NOT NULL
-  AND TRIM(CustomerID) <> ''
-  AND CustomerID <> '0'
-GROUP BY StockCode
-HAVING COUNT(DISTINCT CustomerID) >= 2
-ORDER BY Total_Orders DESC;
+    c.StockCode,
+    p.Product_Name,
+    COUNT(*) AS Repeat_Customers,
+    SUM(c.Customer_Orders) AS Repeat_Customer_Orders
+FROM Customer_Product_Orders c
+JOIN Product_Names p ON c.StockCode = p.StockCode
+GROUP BY c.StockCode, p.Product_Name
+ORDER BY Repeat_Customers DESC;
