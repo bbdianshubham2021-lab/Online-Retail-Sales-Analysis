@@ -96,6 +96,12 @@ The repository contains separate SQL scripts for:
 - Business intelligence and dashboard development.
 - Translating data into business insights.
 
+## Power BI Dashboard
+
+![Power BI Dashboard](power_bi_dashboard.png)
+
+The interactive Power BI dashboard is available in `Online_Retail_Sales_Analysis.pbix`.
+
 ## Author
 
 Shubham Maurya
